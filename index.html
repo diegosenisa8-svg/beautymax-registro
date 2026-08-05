@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeautyMax - Registro</title>
+    <title>BeautyMax - Registro de Salones</title>
     <style>
         * {
             margin: 0;
@@ -28,34 +28,27 @@
             max-width: 450px;
             width: 100%;
             padding: 40px 30px;
+            animation: slideIn 0.5s ease-out;
         }
 
-        .logo-container {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .logo-circle {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 20px;
-            background: white;
-            border: 3px solid #000;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            font-weight: 300;
-            letter-spacing: -2px;
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .logo-text {
-            font-size: 12px;
+            text-align: center;
+            font-size: 28px;
             letter-spacing: 3px;
             color: #000;
-            font-weight: 500;
-            margin-top: 10px;
+            font-weight: 600;
+            margin-bottom: 30px;
         }
 
         h1 {
@@ -86,9 +79,6 @@
         }
 
         input[type="text"],
-        input[type="email"],
-        input[type="phone"],
-        input[type="password"],
         select {
             width: 100%;
             padding: 12px 15px;
@@ -100,50 +90,10 @@
         }
 
         input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="phone"]:focus,
-        input[type="password"]:focus,
         select:focus {
             outline: none;
             border-color: #000;
             box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-
-        input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            margin-right: 10px;
-            margin-top: 2px;
-            cursor: pointer;
-            accent-color: #000;
-        }
-
-        .checkbox-text {
-            font-size: 13px;
-            color: #555;
-            line-height: 1.4;
-        }
-
-        .checkbox-text a {
-            color: #000;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .checkbox-text a:hover {
-            text-decoration: underline;
         }
 
         .submit-btn {
@@ -168,28 +118,131 @@
             transform: scale(0.98);
         }
 
-        .login-link {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .login-link a {
-            color: #000;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-
         .error-message {
             color: #d32f2f;
             font-size: 12px;
             margin-top: 5px;
             display: none;
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-message {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateZ(-5deg);
+            }
+            50% {
+                transform: scale(1.05) rotateZ(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            animation: pulse 0.6s ease-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0);
+            }
+            70% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-title {
+            font-size: 24px;
+            color: #000;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .continue-btn {
+            background: #000;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .continue-btn:hover {
+            background: #222;
+        }
+
+        .web-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .web-link a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .web-link a:hover {
+            color: #4CAF50;
+            text-decoration: underline;
         }
 
         @media (max-width: 480px) {
@@ -201,102 +254,81 @@
                 font-size: 24px;
             }
 
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .logo-circle {
-                width: 100px;
-                height: 100px;
-                font-size: 40px;
+            .logo-text {
+                font-size: 24px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo-container">
-            <h1 style="margin-bottom: 0;">BEAUTYMAX</h1>
-        </div>
-        <p class="subtitle">Únete a nuestra comunidad</p>
+    <div class="container" id="formContainer">
+        <div class="logo-text">BEAUTYMAX</div>
+
+        <h1>Registra tu Salón</h1>
+        <p class="subtitle">Únete a la comunidad BeautyMax</p>
 
         <form id="registroForm" onsubmit="handleSubmit(event)">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" name="nombre" required>
-                    <div class="error-message"></div>
-                </div>
-                <div class="form-group">
-                    <label for="apellido">Apellido</label>
-                    <input type="text" id="apellido" name="apellido" required>
-                    <div class="error-message"></div>
-                </div>
-            </div>
-
             <div class="form-group">
-                <label for="email">Correo Electrónico</label>
-                <input type="email" id="email" name="email" required>
+                <label for="nombreSalon">Nombre del Salón</label>
+                <input type="text" id="nombreSalon" name="nombreSalon" placeholder="Ej: Beauty Studio Premium" required>
                 <div class="error-message"></div>
             </div>
 
             <div class="form-group">
-                <label for="telefono">Teléfono</label>
-                <input type="phone" id="telefono" name="telefono" required>
-                <div class="error-message"></div>
-            </div>
-
-            <div class="form-group">
-                <label for="pais">País</label>
-                <select id="pais" name="pais" required>
-                    <option value="">Selecciona tu país</option>
-                    <option value="Argentina">Argentina</option>
-                    <option value="Bolivia">Bolivia</option>
-                    <option value="Brasil">Brasil</option>
-                    <option value="Chile">Chile</option>
-                    <option value="Colombia">Colombia</option>
-                    <option value="Costa Rica">Costa Rica</option>
-                    <option value="Ecuador">Ecuador</option>
-                    <option value="El Salvador">El Salvador</option>
-                    <option value="España">España</option>
-                    <option value="Guatemala">Guatemala</option>
-                    <option value="Honduras">Honduras</option>
-                    <option value="México">México</option>
-                    <option value="Nicaragua">Nicaragua</option>
-                    <option value="Panamá">Panamá</option>
-                    <option value="Paraguay">Paraguay</option>
-                    <option value="Perú">Perú</option>
-                    <option value="Uruguay">Uruguay</option>
-                    <option value="Venezuela">Venezuela</option>
+                <label for="tipoSalon">Tipo de Salón</label>
+                <select id="tipoSalon" name="tipoSalon" required>
+                    <option value="">Selecciona el tipo</option>
+                    <option value="Peluquería">Peluquería</option>
+                    <option value="Estética">Estética</option>
+                    <option value="SPA">SPA</option>
+                    <option value="Barbería">Barbería</option>
+                    <option value="Uñas">Uñas</option>
+                    <option value="Integral">Integral (Varios servicios)</option>
                 </select>
                 <div class="error-message"></div>
             </div>
 
             <div class="form-group">
-                <label for="password">Contraseña</label>
-                <input type="password" id="password" name="password" required>
+                <label for="departamento">Departamento</label>
+                <select id="departamento" name="departamento" required>
+                    <option value="">Selecciona tu departamento</option>
+                    <option value="Montevideo">Montevideo</option>
+                    <option value="Artigas">Artigas</option>
+                    <option value="Canelones">Canelones</option>
+                    <option value="Cerro Largo">Cerro Largo</option>
+                    <option value="Colonia">Colonia</option>
+                    <option value="Durazno">Durazno</option>
+                    <option value="Flores">Flores</option>
+                    <option value="Florida">Florida</option>
+                    <option value="Lavalleja">Lavalleja</option>
+                    <option value="Maldonado">Maldonado</option>
+                    <option value="Paysandú">Paysandú</option>
+                    <option value="Río Negro">Río Negro</option>
+                    <option value="Rivera">Rivera</option>
+                    <option value="Rocha">Rocha</option>
+                    <option value="Salto">Salto</option>
+                    <option value="San José">San José</option>
+                    <option value="Soriano">Soriano</option>
+                    <option value="Tacuarembó">Tacuarembó</option>
+                </select>
                 <div class="error-message"></div>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">Confirmar Contraseña</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" required>
-                <div class="error-message"></div>
-            </div>
-
-            <div class="checkbox-group">
-                <input type="checkbox" id="terminos" name="terminos" required>
-                <label for="terminos" style="margin: 0; font-weight: 400;">
-                    <span class="checkbox-text">Acepto los <a href="#" onclick="return false;">términos y condiciones</a> y la <a href="#" onclick="return false;">política de privacidad</a></span>
-                </label>
             </div>
 
             <button type="submit" class="submit-btn">Registrarse</button>
 
-            <div class="login-link">
-                ¿Ya tienes cuenta? <a href="#" onclick="return false;">Inicia sesión aquí</a>
+            <div class="web-link" style="margin-top: 25px;">
+                <a href="https://www.beautymaxuy.com/" target="_blank">Visita nuestra web</a>
             </div>
         </form>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-message">
+            <div class="checkmark">✓</div>
+            <div class="success-title">¡Gracias por registrarte!</div>
+            <div class="success-text">Tu salón ha sido registrado exitosamente en BeautyMax. Pronto nos pondremos en contacto contigo.</div>
+            <button class="continue-btn" onclick="location.reload()">Continuar</button>
+        </div>
     </div>
 
     <script>
@@ -310,71 +342,45 @@
             });
 
             // Obtener valores
-            const nombre = document.getElementById('nombre').value.trim();
-            const apellido = document.getElementById('apellido').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const telefono = document.getElementById('telefono').value.trim();
-            const pais = document.getElementById('pais').value;
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const terminos = document.getElementById('terminos').checked;
+            const nombreSalon = document.getElementById('nombreSalon').value.trim();
+            const tipoSalon = document.getElementById('tipoSalon').value;
+            const departamento = document.getElementById('departamento').value;
 
             let isValid = true;
 
             // Validaciones
-            if (!nombre) {
-                showError('nombre', 'El nombre es requerido');
+            if (!nombreSalon) {
+                showError('nombreSalon', 'El nombre del salón es requerido');
                 isValid = false;
             }
 
-            if (!apellido) {
-                showError('apellido', 'El apellido es requerido');
+            if (!tipoSalon) {
+                showError('tipoSalon', 'Selecciona el tipo de salón');
                 isValid = false;
             }
 
-            if (!email || !isValidEmail(email)) {
-                showError('email', 'Ingresa un correo válido');
-                isValid = false;
-            }
-
-            if (!telefono) {
-                showError('telefono', 'El teléfono es requerido');
-                isValid = false;
-            }
-
-            if (!pais) {
-                showError('pais', 'Selecciona un país');
-                isValid = false;
-            }
-
-            if (!password || password.length < 8) {
-                showError('password', 'La contraseña debe tener al menos 8 caracteres');
-                isValid = false;
-            }
-
-            if (password !== confirmPassword) {
-                showError('confirmPassword', 'Las contraseñas no coinciden');
-                isValid = false;
-            }
-
-            if (!terminos) {
-                showError('terminos', 'Debes aceptar los términos y condiciones');
+            if (!departamento) {
+                showError('departamento', 'Selecciona tu departamento');
                 isValid = false;
             }
 
             if (isValid) {
-                // Aquí puedes enviar los datos a un servidor
+                // Log de datos
                 console.log({
-                    nombre,
-                    apellido,
-                    email,
-                    telefono,
-                    pais,
-                    password
+                    nombreSalon,
+                    tipoSalon,
+                    departamento
                 });
 
-                alert('¡Registro exitoso! Bienvenido a BeautyMax');
-                document.getElementById('registroForm').reset();
+                // Abrir web automáticamente
+                window.open('https://www.beautymaxuy.com/', '_blank');
+
+                // Mostrar mensaje de éxito con animación
+                document.getElementById('formContainer').style.opacity = '0';
+                document.getElementById('formContainer').style.pointerEvents = 'none';
+                setTimeout(() => {
+                    document.getElementById('successOverlay').classList.add('active');
+                }, 300);
             }
         }
 
@@ -385,11 +391,6 @@
                 errorDiv.textContent = message;
                 errorDiv.style.display = 'block';
             }
-        }
-
-        function isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
         }
     </script>
 </body>
