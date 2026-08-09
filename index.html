@@ -363,17 +363,20 @@
             }
 
             if (isValid) {
-                // Aquí puedes enviar los datos a un servidor
-                console.log({
-                    nombre,
-                    apellido,
-                    email,
-                    telefono,
-                    pais,
-                    password
-                });
+                const mensaje = [
+                    '¡Nuevo registro BeautyMax!',
+                    '',
+                    `Nombre: ${nombre}`,
+                    `Apellido: ${apellido}`,
+                    `Correo: ${email}`,
+                    `Teléfono: ${telefono}`,
+                    `País: ${pais}`
+                ].join('\n');
 
-                alert('¡Registro exitoso! Bienvenido a BeautyMax');
+                // Uruguay: 092331019 → 59892331019
+                const whatsappUrl = `https://wa.me/59892331019?text=${encodeURIComponent(mensaje)}`;
+                window.open(whatsappUrl, '_blank');
+
                 document.getElementById('registroForm').reset();
             }
         }
